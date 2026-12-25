@@ -1,0 +1,141 @@
+/// The inks of one poster: every place has its own few colours.
+struct Scheme {
+    var sky: [Ink]                  // top to horizon
+    var sun: Tone, halo: Ink
+    var far: [Ink]                  // distant land, furthest first
+    var rock: Tone, rockLight: Ink  // the ground's body and its lit facets
+    var top: Tone                   // what Tom walks on
+    var leaf: Tone                  // plants
+    var accent: Tone
+    var frame: Ink                  // silhouettes closest to us
+    var water: [Ink]                // surface to depth
+    var crumble: Tone
+    var dust: Tone
+
+    static func of(_ realm: Realm, _ mood: Mood) -> Scheme {
+        switch (realm, mood) {
+        case (.coral, .dusk): Scheme(
+            sky: inks(0x2b2a62, 0x54397c, 0x964a80, 0xd96a72, 0xf59a5c, 0xffd28a),
+            sun: Tone(0xf0743c, 0xffdf86), halo: Ink(0xffc070), far: inks(0x9a5a86, 0x6e4480, 0x4b3572),
+            rock: Tone(0x35285a, 0x7a5078), rockLight: Ink(0xb06a7c), top: Tone(0xb5677a, 0xf6c39a),
+            leaf: Tone(0x1c2048, 0x3f5a80), accent: Tone(0x9f2029, 0xf0593a), frame: Ink(0x191a40),
+            water: inks(0x4a4482, 0x37376f, 0x292a5c, 0x1c1e48), crumble: Tone(0x5a3f6a, 0xb77f86), dust: Tone(0xc98a8a, 0xffe2c0))
+        case (.coral, .night): Scheme(
+            sky: inks(0x0a1236, 0x12245a, 0x1c3f7a, 0x2c6490, 0x5a93a4, 0xcfcba0),
+            sun: Tone(0xd9c79a, 0xfffbe2), halo: Ink(0xdfe8f0), far: inks(0x3f7096, 0x2a5482, 0x1b3a66),
+            rock: Tone(0x1a1c48, 0x4a3f72), rockLight: Ink(0x7a6a98), top: Tone(0x6a6a9a, 0xdcd4b0),
+            leaf: Tone(0x0d1840, 0x2a6a78), accent: Tone(0x9f2029, 0xf0593a), frame: Ink(0x0a1030),
+            water: inks(0x2a5a8c, 0x1e4474, 0x16325c, 0x0f2144), crumble: Tone(0x4a3f6a, 0x9a86a6), dust: Tone(0x8a8ab0, 0xe6e6f0))
+        case (.coral, .cave): Scheme(
+            sky: inks(0x0d1c3a, 0x12304f, 0x184863, 0x226a78, 0x4a9a92, 0xa6cfa6),
+            sun: Tone(0x7fc0a4, 0xf0fbd6), halo: Ink(0xd8f0c0), far: inks(0x23607a, 0x184862, 0x10324a),
+            rock: Tone(0x2a1c3c, 0x6e4354), rockLight: Ink(0x9e6e5c), top: Tone(0x9a6a5a, 0xeccb94),
+            leaf: Tone(0x12304f, 0x2f8a7a), accent: Tone(0x9f2029, 0xf0593a), frame: Ink(0x0a1228),
+            water: inks(0x2f9ab0, 0x1c7898, 0x12557c, 0x0c385e), crumble: Tone(0x5a3f52, 0xb58a6a), dust: Tone(0xa88a70, 0xf0dcb0))
+        case (.coral, _): Scheme(
+            sky: inks(0x1b7f8c, 0x2f959b, 0x58b0a8, 0x8fcab3, 0xc9dcb6, 0xf5e4b4),
+            sun: Tone(0xf6a93b, 0xffd25e), halo: Ink(0xffd25e), far: inks(0x6fb3ab, 0x4b9fa0, 0x2f8791),
+            rock: Tone(0x6e2f42, 0xb9603f), rockLight: Ink(0xd9935a), top: Tone(0xd9935a, 0xf8dfa6),
+            leaf: Tone(0x17264a, 0x1f8a5c), accent: Tone(0x9f2029, 0xf0593a), frame: Ink(0x10294c),
+            water: inks(0x1a8496, 0x0f6a80, 0x0b4f6a, 0x0a3a57), crumble: Tone(0x8f4a3c, 0xe0a066), dust: Tone(0xd9b98a, 0xfff3d0))
+        case (.ember, .cave): Scheme(
+            sky: inks(0x1f1030, 0x351638, 0x55203f, 0x7d2d40, 0xab4238, 0xdc6a34),
+            sun: Tone(0xd8502a, 0xffb84a), halo: Ink(0xff9a3a), far: inks(0x7a2c42, 0x552040, 0x3a1838),
+            rock: Tone(0x26122e, 0x5a2a44), rockLight: Ink(0x8a3f4c), top: Tone(0x8a3a48, 0xe08a5a),
+            leaf: Tone(0x2a1430, 0x6a3448), accent: Tone(0xc9591f, 0xffc24a), frame: Ink(0x170a22),
+            water: inks(0xffd04a, 0xff8a2a, 0xe2452b, 0xa8242a), crumble: Tone(0x5a2a44, 0xb0604e), dust: Tone(0xb0604e, 0xffcf8a))
+        case (.ember, .dusk), (.ember, .night): Scheme(
+            sky: inks(0x2a1646, 0x56235a, 0x92305a, 0xcf4a48, 0xf0803e, 0xffc468),
+            sun: Tone(0xd8402a, 0xff9a4a), halo: Ink(0xffb060), far: inks(0xa03f52, 0x6e2c52, 0x46204a),
+            rock: Tone(0x2c1440, 0x7a2c48), rockLight: Ink(0xb84f48), top: Tone(0x9a4048, 0xf4a268),
+            leaf: Tone(0x1c1a40, 0x4a5a6a), accent: Tone(0x0c4a60, 0x2a9d96), frame: Ink(0x1e0e34),
+            water: inks(0xffd04a, 0xff8a2a, 0xe2452b, 0xa8242a), crumble: Tone(0x5a2448, 0xc87258), dust: Tone(0xb0604e, 0xffcf9a))
+        case (.ember, _): Scheme(
+            sky: inks(0xa53f4c, 0xc9584c, 0xe67c50, 0xf4a566, 0xfbca8a, 0xfde8bc),
+            sun: Tone(0xf9c98a, 0xfff6da), halo: Ink(0xfff0c8), far: inks(0xe58c5e, 0xc4604c, 0x964048),
+            rock: Tone(0x561f3c, 0xb03f34), rockLight: Ink(0xe57a42), top: Tone(0xc9683e, 0xf8c987),
+            leaf: Tone(0x1f3a44, 0x4f9068), accent: Tone(0x0c4a60, 0x2a9d96), frame: Ink(0x3a1636),
+            water: inks(0xffd04a, 0xff8a2a, 0xe2452b, 0xa8242a), crumble: Tone(0x7a3040, 0xe59a5e), dust: Tone(0xd98a5a, 0xffe6bc))
+        case (.mist, .cave): Scheme(
+            sky: inks(0x0a1a40, 0x0f2a5a, 0x154474, 0x1f6488, 0x3b8c9c, 0x7fc0b4),
+            sun: Tone(0x7fc0b4, 0xe6fbe6), halo: Ink(0xb8ecd8), far: inks(0x1d5a80, 0x15406a, 0x0f2c54),
+            rock: Tone(0x0b1c40, 0x23507c), rockLight: Ink(0x3f7f9c), top: Tone(0x2a7a8a, 0x8fd6b8),
+            leaf: Tone(0x0f3a5a, 0x3fa58c), accent: Tone(0xb8427a, 0xff9fb0), frame: Ink(0x07132e),
+            water: inks(0x2f9ab0, 0x1c7898, 0x12557c, 0x0c385e), crumble: Tone(0x1d4a70, 0x6fb0b0), dust: Tone(0x6fb0b0, 0xe6fbf0))
+        case (.mist, .dusk): Scheme(
+            sky: inks(0x3a2a5e, 0x6a4a7c, 0x9a6f8e, 0xc99a96, 0xebc6a0, 0xfbe8c0),
+            sun: Tone(0xf0a060, 0xffe2a8), halo: Ink(0xffdca0), far: inks(0xa88cac, 0x7c6a96, 0x4f4f7c),
+            rock: Tone(0x201c44, 0x4a4a70), rockLight: Ink(0x7a7a90), top: Tone(0x5f6e4c, 0xcbc874),
+            leaf: Tone(0x181c44, 0x3a5f6a), accent: Tone(0x9f2029, 0xec4a2f), frame: Ink(0x14143a),
+            water: inks(0x6a6a9a, 0x4a4f84, 0x34396a, 0x232850), crumble: Tone(0x5a4258, 0xc99a86), dust: Tone(0xb8a0b0, 0xfff0e0))
+        case (.mist, .night): Scheme(
+            sky: inks(0x081430, 0x0e2448, 0x163c60, 0x235a74, 0x3f8488, 0x97c6a6),
+            sun: Tone(0xc9d0a0, 0xfbffe2), halo: Ink(0xd8f0d0), far: inks(0x2f6a78, 0x204e66, 0x16364f),
+            rock: Tone(0x0c1a34, 0x24445e), rockLight: Ink(0x426e76), top: Tone(0x266456, 0x7cc080),
+            leaf: Tone(0x081830, 0x1c5a58), accent: Tone(0x9f2029, 0xec4a2f), frame: Ink(0x06102a),
+            water: inks(0x24607c, 0x1a4868, 0x123450, 0x0c233a), crumble: Tone(0x3a3a50, 0x929288), dust: Tone(0x6a9a90, 0xe0fbe0))
+        case (.mist, _): Scheme(
+            sky: inks(0x35767e, 0x55938c, 0x82b39a, 0xaecfac, 0xd6e4be, 0xf5f1d2),
+            sun: Tone(0xf3dc9a, 0xfffbe6), halo: Ink(0xfff8d8), far: inks(0xa3c8ae, 0x6da596, 0x3f7f80),
+            rock: Tone(0x1f3548, 0x4a6e66), rockLight: Ink(0x7a9a78), top: Tone(0x4f9048, 0xb5d364),
+            leaf: Tone(0x14384a, 0x2f8060), accent: Tone(0x9f2029, 0xec4a2f), frame: Ink(0x102c40),
+            water: inks(0x3f9ba0, 0x2a7f8c, 0x1c5f74, 0x14445c), crumble: Tone(0x5a4a44, 0xc9a070), dust: Tone(0xb8cfae, 0xffffec))
+        case (.hush, .night): Scheme(
+            sky: inks(0x0b1438, 0x142560, 0x223c80, 0x3a5c9c, 0x6a88b8, 0xb0c0d0),
+            sun: Tone(0xd9c79a, 0xfffbe2), halo: Ink(0xdfe8f0), far: inks(0x5a78ac, 0x3c588e, 0x27406f),
+            rock: Tone(0x131c46, 0x30427c), rockLight: Ink(0x5570a8), top: Tone(0x7f9cc9, 0xeaf3fb),
+            leaf: Tone(0x0f1c42, 0x2f5a80), accent: Tone(0x9f2029, 0xf0593a), frame: Ink(0x0a1232),
+            water: inks(0x3f6fa8, 0x2c5488, 0x1e3c6a, 0x142a50), crumble: Tone(0x5a8fc0, 0xd6f0f8), dust: Tone(0xb8cfe6, 0xffffff))
+        case (.hush, .dusk): Scheme(
+            sky: inks(0x2c2f6e, 0x5a4a8e, 0x9a6aa0, 0xd78f9e, 0xf5bd9c, 0xfde6bc),
+            sun: Tone(0xf08a5a, 0xffd9a0), halo: Ink(0xffd0a0), far: inks(0xc08aae, 0x8a6a9e, 0x5a5490),
+            rock: Tone(0x201f54, 0x504a86), rockLight: Ink(0x8a7ab0), top: Tone(0xb59ac8, 0xffeee6),
+            leaf: Tone(0x1a1f4c, 0x4a5f8a), accent: Tone(0x9f2029, 0xf0593a), frame: Ink(0x191a48),
+            water: inks(0x6a7ab8, 0x4f5c9c, 0x3a447e, 0x282f60), crumble: Tone(0x8a86c0, 0xe9e2f6), dust: Tone(0xd0b0cc, 0xfff4f0))
+        case (.hush, .cave): Scheme(
+            sky: inks(0x0a1a44, 0x12306a, 0x1c4f8c, 0x3a7cb0, 0x7ab4d0, 0xcdeaf0),
+            sun: Tone(0x7ab4d0, 0xf0fcff), halo: Ink(0xd0f0fa), far: inks(0x3a78ac, 0x28588e, 0x1b3f70),
+            rock: Tone(0x12265a, 0x3a62a0), rockLight: Ink(0x6a9cd0), top: Tone(0x8ab8de, 0xf4fcff),
+            leaf: Tone(0x123060, 0x3f8ab0), accent: Tone(0x9f2029, 0xf0593a), frame: Ink(0x0a1a44),
+            water: inks(0x3f8ec4, 0x2c6ca4, 0x1e4f86, 0x143664), crumble: Tone(0x5a9ccc, 0xdcf6fc), dust: Tone(0xa8d0ea, 0xffffff))
+        case (.hush, _): Scheme(
+            sky: inks(0x2c72aa, 0x5497c0, 0x86bad2, 0xb6d6de, 0xdeebe8, 0xf9f1df),
+            sun: Tone(0xf6d99a, 0xfffdf0), halo: Ink(0xfffbe8), far: inks(0xa9c6d8, 0x7ba6c6, 0x4f82ae),
+            rock: Tone(0x243463, 0x4a6696), rockLight: Ink(0x7f9fc6), top: Tone(0xa3c3de, 0xffffff),
+            leaf: Tone(0x1c3a5f, 0x3f8290), accent: Tone(0x9f2029, 0xec4a2f), frame: Ink(0x1b2f5c),
+            water: inks(0x4f9cc0, 0x3a7fae, 0x2a6192, 0x1f4876), crumble: Tone(0x6aa8d0, 0xe2f6fa), dust: Tone(0xbcd4e6, 0xffffff))
+        case (.sol, .cave): Scheme(
+            sky: inks(0x1b1036, 0x2f1c4a, 0x4d2c56, 0x744050, 0xa3654a, 0xd69a50),
+            sun: Tone(0xd98a3c, 0xffe08a), halo: Ink(0xffc868), far: inks(0x744050, 0x4d2c56, 0x33204c),
+            rock: Tone(0x3a2146, 0x8a5440), rockLight: Ink(0xb97f4a), top: Tone(0xb97a3e, 0xf3c974),
+            leaf: Tone(0x33204c, 0x6a4a5a), accent: Tone(0x0c4a60, 0x2fa79c), frame: Ink(0x180d2e),
+            water: inks(0x2fa79c, 0x1f7f86, 0x16596e, 0x103c56), crumble: Tone(0x7a4a48, 0xe0b070), dust: Tone(0xc99a60, 0xffe9b0))
+        case (.sol, .dusk): Scheme(
+            sky: inks(0x5a2456, 0x94325a, 0xcf4c50, 0xee7c46, 0xfab054, 0xffe094),
+            sun: Tone(0xc9382a, 0xf7803a), halo: Ink(0xffb060), far: inks(0xc8605a, 0x8e4260, 0x5a2e5a),
+            rock: Tone(0x3a1c4a, 0x8e4448), rockLight: Ink(0xc86a48), top: Tone(0xb8603f, 0xfabd72),
+            leaf: Tone(0x2a1c4a, 0x5f5a6a), accent: Tone(0x0c4a60, 0x2fa79c), frame: Ink(0x26123a),
+            water: inks(0x2f8a8c, 0x216a7c, 0x184c66, 0x12334e), crumble: Tone(0x7a3c4c, 0xe09560), dust: Tone(0xc9785a, 0xffdda8))
+        case (.sol, .night): Scheme(
+            sky: inks(0x0c1038, 0x1a1c5a, 0x34307c, 0x5f4f94, 0x9a80a4, 0xe0c6a8),
+            sun: Tone(0xd9c79a, 0xfffbe2), halo: Ink(0xe8e0f0), far: inks(0x5a4a86, 0x40366e, 0x2a2654),
+            rock: Tone(0x1c1844, 0x4c3e70), rockLight: Ink(0x7a6690), top: Tone(0x7a6a90, 0xe2d2ae),
+            leaf: Tone(0x10163c, 0x34607a), accent: Tone(0x0c4a60, 0x2fa79c), frame: Ink(0x100e34),
+            water: inks(0x2f7f96, 0x22627e, 0x184662, 0x102e48), crumble: Tone(0x5a4a70, 0xb8a09a), dust: Tone(0x9a8aac, 0xf2e8e0))
+        case (.sol, _): Scheme(
+            sky: inks(0xf0b23c, 0xf6c454, 0xfad472, 0xfde294, 0xfeedb8, 0xfff6d8),
+            sun: Tone(0xc9382a, 0xf2603a), halo: Ink(0xf58a4a), far: inks(0xeaa858, 0xcf7f4c, 0x9c5450),
+            rock: Tone(0x5c2f4e, 0xb9683e), rockLight: Ink(0xe09a50), top: Tone(0xdc9a48, 0xfde2a0),
+            leaf: Tone(0x1f3a50, 0x3f8f70), accent: Tone(0x0c4a60, 0x2a9d96), frame: Ink(0x3a1c40),
+            water: inks(0x2fa79c, 0x1f7f86, 0x16596e, 0x103c56), crumble: Tone(0x9c5c40, 0xf0c078), dust: Tone(0xe0a85a, 0xfff2c8))
+        case (.palace, _): Scheme(
+            sky: inks(0x0d2b52, 0x135078, 0x1f7f94, 0x4aa89e, 0xa4cd9c, 0xf6de90),
+            sun: Tone(0xf0a040, 0xffe27a), halo: Ink(0xffe08a), far: inks(0x3f98a0, 0x23708a, 0x164e70),
+            rock: Tone(0x0c2c4c, 0x1f6a7c), rockLight: Ink(0x3f9c94), top: Tone(0xc98a35, 0xffd66a),
+            leaf: Tone(0x0f3f5a, 0x2f9080), accent: Tone(0x9f2029, 0xec4a2f), frame: Ink(0x0a1f3e),
+            water: inks(0x2fa79c, 0x1f7f86, 0x16596e, 0x103c56), crumble: Tone(0x9c5c40, 0xf0c078), dust: Tone(0x7fc0a8, 0xfff2c8))
+        }
+    }
+
+    private static func inks(_ hex: UInt32...) -> [Ink] { hex.map { Ink($0) } }
+}

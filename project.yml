@@ -1,0 +1,48 @@
+# `xcodegen` in this folder writes TomVoyage.xcodeproj.
+name: TomVoyage
+options:
+  bundleIdPrefix: com.balazaar
+  deploymentTarget:
+    iOS: "17.0"
+    macOS: "14.0"
+configFiles:
+  Debug: Config/Signing.xcconfig
+  Release: Config/Signing.xcconfig
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: 1
+    CODE_SIGN_STYLE: Automatic
+    SWIFT_OPTIMIZATION_LEVEL: "-O"      # everything is painted at run time, which is far too slow without
+    SWIFT_COMPILATION_MODE: wholemodule
+targets:
+  TomVoyage:
+    type: application
+    supportedDestinations: [iOS, macOS]
+    sources: [TomVoyage]
+    info:
+      path: TomVoyage/App/Info.plist
+      properties:
+        CFBundleDisplayName: Tom Voyage
+        LSApplicationCategoryType: public.app-category.adventure-games
+        ITSAppUsesNonExemptEncryption: false
+        GCSupportsControllerUserInteraction: true
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UILaunchScreen:
+          UIColorName: Launch
+        UIStatusBarHidden: true
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight, UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown]
+        CADisableMinimumFrameDurationOnPhone: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(TOMVOYAGE_BUNDLE_ID)
+        "CODE_SIGN_IDENTITY[sdk=macosx*]": $(TOMVOYAGE_MAC_SIGNER)
+        PRODUCT_NAME: Tom Voyage
+        PRODUCT_MODULE_NAME: TomVoyage
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ENABLE_APP_SANDBOX: YES
+        ENABLE_HARDENED_RUNTIME: YES

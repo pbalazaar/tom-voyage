@@ -1,0 +1,8 @@
+// Who signs the app. A simulator needs nobody, and a Mac signs its own copy, which is what "-" means.
+// For an iPhone or iPad, put your own values in Config/Signing.local.xcconfig, which git leaves out:
+//   DEVELOPMENT_TEAM = ABCDE12345
+//   TOMVOYAGE_BUNDLE_ID = com.yourname.tomvoyage
+DEVELOPMENT_TEAM =
+TOMVOYAGE_BUNDLE_ID = com.balazaar.tomvoyage
+TOMVOYAGE_MAC_SIGNER = -
+#include? "Signing.local.xcconfig"

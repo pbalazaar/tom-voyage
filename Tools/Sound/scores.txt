@@ -1,0 +1,15 @@
+JoplinS/entertainer/entertainer.mid
+JoplinS/maple/maple.mid
+JoplinS/PineappleRag/PineappleRag.mid
+JoplinS/solace/solace.mid
+JoplinS/bethena/bethena.mid
+SatieE/gymnopedie_1/gymnopedie_1.mid
+SatieE/gymnopedie_3/gymnopedie_3.mid
+DebussyC/L66/debussy_Arabesque_1/debussy_Arabesque_1.mid
+DebussyC/L75/debussy_Ste_Bergamesq_Clair/debussy_Ste_Bergamesq_Clair.mid
+TchaikovskyPI/O37/Tschaikowsky-op37.1/Tschaikowsky-op37.1.mid
+TchaikovskyPI/O39/05MarchOfTheWoodenSoldiers/05MarchOfTheWoodenSoldiers.mid
+StraussJJ/O324/blitz/blitz.mid
+GriegE/O46/03-anitrasdance/03-anitrasdance-mids.zip
+GriegE/O54/Troldtog/Troldtog.mid
+GriegE/O46/Dans_l_antre_du_roi_de_la_montagne/Dans_l_antre_du_roi_de_la_montagne.mid
